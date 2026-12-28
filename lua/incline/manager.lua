@@ -47,15 +47,11 @@ M.update = Debounce(function(opts)
   if events.WinEnter or events.WinLeave then
     changes.focus = true
   end
-  if
-    events.CursorHold
-    or events.CursorHoldI
-    or events.CursorMoved
-    or events.CursorMovedI
-    or events.FileWritePost
-    or events.BufWritePost
-    or events.ModeChanged
-  then
+  -- A rotation of equal-sized splits can change positions without WinScrolled.
+  if events.CursorHold or events.CursorHoldI then
+    changes.layout = true
+  end
+  if events.CursorMoved or events.CursorMovedI or events.FileWritePost or events.BufWritePost or events.ModeChanged then
     changes.render = true
   end
 
